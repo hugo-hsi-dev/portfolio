@@ -24,6 +24,15 @@
 				</p>
 				<h3 class="mb-1 font-serif text-xl leading-[1.3] font-normal lg:text-2xl">{item.role}</h3>
 				<p class="mb-3 text-base text-gold">{item.company}</p>
+				{#if item.highlights}
+					<ul
+						class="mt-4 grid max-w-2xl list-none gap-2 p-0 text-base leading-[1.625] text-stone-light"
+					>
+						{#each item.highlights as highlight (highlight)}
+							<li>{highlight}</li>
+						{/each}
+					</ul>
+				{/if}
 			</article>
 		{/each}
 	</div>

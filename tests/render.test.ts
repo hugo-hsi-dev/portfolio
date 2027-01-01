@@ -21,7 +21,7 @@ async function renderModule(path: string) {
 
 test('page renders complete accessible content without browser APIs or JavaScript', async () => {
 	const html = await renderModule('/src/routes/+page.svelte');
-	assert.equal((html.match(/<article\b/g) ?? []).length, 8);
+	assert.equal((html.match(/<article\b/g) ?? []).length, 10);
 	assert.equal((html.match(/<img\b/g) ?? []).length, 3);
 	for (const id of [
 		'hero-title',
@@ -47,9 +47,16 @@ test('page renders complete accessible content without browser APIs or JavaScrip
 	assert.equal((html.match(/href="https:\/\/www.linkedin.com\/in\/hugo-hsi"/g) ?? []).length, 2);
 	assert.ok(!html.includes('href=""'));
 	assert.match(html, /<main\b[^>]*id="main"[^>]*tabindex="-1"/);
-	for (const title of ['1st Avenue Advisors', 'National Medal of Honor Museum', 'MineCentral']) {
+	for (const title of [
+		'National Medal of Honor Museum',
+		'1st Avenue Advisors',
+		'Praxis Loop',
+		'MineCentral'
+	]) {
 		assert.ok(html.includes(`aria-label="Visit site: ${title}"`));
 	}
+	assert.ok(html.includes('[Confirm role title]'));
+	assert.ok(!html.includes('github.com/PraxisLoop'));
 });
 
 test('shared links preserve native anchor attributes and isolate underline hover groups', async () => {

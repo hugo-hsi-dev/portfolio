@@ -18,16 +18,27 @@ export interface TimelineEntry {
 	date: string;
 	role: string;
 	company: string;
+	highlights?: string[];
 }
 
 export const projects: Project[] = [
+	{
+		title: 'National Medal of Honor Museum',
+		category: 'Client work at Praxis Loop',
+		accent: 'gold',
+		description:
+			'Built and continue to ship the public Next.js and Prismic site: page slices matched to the previous design, search and navigation, forms, and accessibility details such as readable text over photography and complete page titles.',
+		technologies: ['Next.js', 'React', 'Tailwind CSS', 'Prismic', 'Playwright'],
+		url: 'https://mohmuseum.org/',
+		image: { src: asset('/projects/museum.png'), alt: 'National Medal of Honor Museum website' }
+	},
 	{
 		title: '1st Avenue Advisors',
 		category: 'Client work at Praxis Loop',
 		accent: 'gold',
 		description:
-			'Translated Figma designs into responsive Next.js and Tailwind components, using shadcn/ui for the interface and connecting frontend forms with backend mailing services.',
-		technologies: ['Next.js', 'Tailwind CSS', 'shadcn/ui', 'Figma'],
+			'Built the careers experience on the Next.js site: opportunity listing and detail pages, a validated application form with file upload and error states, and later report and print views.',
+		technologies: ['Next.js', 'React', 'Tailwind CSS', 'Prismic'],
 		url: 'https://www.1staveadvisors.com/',
 		image: {
 			src: asset('/projects/advisors.png'),
@@ -36,14 +47,21 @@ export const projects: Project[] = [
 		}
 	},
 	{
-		title: 'National Medal of Honor Museum',
-		category: 'Client work at Praxis Loop',
+		title: 'Praxis Loop',
+		category: 'Company site at Praxis Loop',
 		accent: 'gold',
 		description:
-			'Rebuilt the public site around a Next.js and Tailwind frontend, migrated 3,500 pages from WordPress to Prismic, and added Playwright visual checks in GitHub Actions to catch unintended layout changes.',
-		technologies: ['Next.js', 'Tailwind CSS', 'Prismic', 'Playwright'],
-		url: 'https://mohmuseum.org/',
-		image: { src: asset('/projects/museum.png'), alt: 'National Medal of Honor Museum website' }
+			'Refined the company website interface, including identity details and an interactive footer, and fixed production build issues on the Next.js app.',
+		technologies: ['Next.js', 'React', 'Tailwind CSS'],
+		url: 'https://praxisloop.com/'
+	},
+	{
+		title: 'Product dashboard',
+		category: 'Product work at Praxis Loop',
+		accent: 'gold',
+		description:
+			'Work on a React dashboard UI: campaign and prospect views, form and import flows, and frontend structure for a TanStack Start app. No public demo link.',
+		technologies: ['React', 'TanStack Start', 'Tailwind CSS', 'Playwright']
 	},
 	{
 		title: 'MineCentral',
@@ -63,8 +81,13 @@ export const projects: Project[] = [
 export const experience: TimelineEntry[] = [
 	{
 		date: '2025 — Present',
-		role: 'Frontend Developer',
-		company: 'Praxis Loop'
+		role: '[Confirm role title]',
+		company: 'Praxis Loop',
+		highlights: [
+			'Build and maintain client-facing Next.js sites, including the National Medal of Honor Museum and 1st Avenue Advisors.',
+			'Implement responsive UI, forms, search, and content-driven pages, then keep layouts stable with visual and accessibility checks.',
+			'Contribute frontend work on a product dashboard, including campaign views, import flows, and UI structure.'
+		]
 	},
 	{
 		date: '2022 — 2023',
@@ -89,6 +112,7 @@ export const technologies = [
 			'React',
 			'Next.js',
 			'SvelteKit',
+			'TanStack Start',
 			'Tailwind CSS',
 			'shadcn/ui'
 		]
