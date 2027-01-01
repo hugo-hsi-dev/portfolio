@@ -22,38 +22,12 @@ export interface TimelineEntry {
 
 export const projects: Project[] = [
 	{
-		title: 'Windows & PC Hardware',
-		category: 'Personal desktops and laptops',
-		accent: 'sage',
-		description:
-			'Assembled a gaming desktop and installed Windows on personal desktops and laptops. Configured and updated BIOS, installed applications with winget and Scoop, and customized registry settings using technical guides.',
-		technologies: ['Windows', 'PC assembly', 'BIOS', 'winget', 'Scoop']
-	},
-	{
-		title: 'Arch Linux',
-		category: 'Personal development laptop',
-		accent: 'sage',
-		description:
-			'Explored Ubuntu, Fedora, and Zorin before choosing Arch for an aging laptop with battery and performance issues. Installed Arch using its documentation, managed packages with pacman, tested Hyprland and Niri, and maintained the system through updates and configuration cleanup.',
-		technologies: ['Arch Linux', 'pacman', 'Hyprland', 'Niri']
-	},
-	{
-		title: 'National Medal of Honor Museum',
-		category: 'Client work at Praxis Loop',
-		accent: 'gold',
-		description:
-			'Wrote migration scripts to move 3,500 pages from WordPress to Prismic, and built automated visual checks with Playwright and GitHub Actions to catch unintended layout changes.',
-		technologies: ['WordPress', 'Prismic', 'Playwright', 'GitHub Actions'],
-		url: 'https://mohmuseum.org/',
-		image: { src: asset('/projects/museum.png'), alt: 'National Medal of Honor Museum website' }
-	},
-	{
 		title: '1st Avenue Advisors',
 		category: 'Client work at Praxis Loop',
 		accent: 'gold',
 		description:
-			'Translated Figma designs into responsive Next.js and Tailwind components, connecting frontend forms with backend mailing services.',
-		technologies: ['Next.js', 'Tailwind CSS', 'shadcn/ui'],
+			'Translated Figma designs into responsive Next.js and Tailwind components, using shadcn/ui for the interface and connecting frontend forms with backend mailing services.',
+		technologies: ['Next.js', 'Tailwind CSS', 'shadcn/ui', 'Figma'],
 		url: 'https://www.1staveadvisors.com/',
 		image: {
 			src: asset('/projects/advisors.png'),
@@ -62,12 +36,22 @@ export const projects: Project[] = [
 		}
 	},
 	{
+		title: 'National Medal of Honor Museum',
+		category: 'Client work at Praxis Loop',
+		accent: 'gold',
+		description:
+			'Rebuilt the public site around a Next.js and Tailwind frontend, migrated 3,500 pages from WordPress to Prismic, and added Playwright visual checks in GitHub Actions to catch unintended layout changes.',
+		technologies: ['Next.js', 'Tailwind CSS', 'Prismic', 'Playwright'],
+		url: 'https://mohmuseum.org/',
+		image: { src: asset('/projects/museum.png'), alt: 'National Medal of Honor Museum website' }
+	},
+	{
 		title: 'MineCentral',
 		category: 'Personal project',
 		accent: 'sage',
 		description:
-			'Built and maintained a Minecraft server hosting platform with Next.js and self-hosted server management tools. Connected Stripe subscriptions to server provisioning and a dashboard for billing and instance monitoring.',
-		technologies: ['Next.js', 'Stripe', 'Coolify'],
+			'Built the MineCentral product interface in Next.js, from choosing a hosting plan through Stripe checkout and a dashboard for billing and instance monitoring.',
+		technologies: ['Next.js', 'Tailwind CSS', 'Stripe', 'Coolify'],
 		url: 'https://www.minecentral.net/',
 		image: {
 			src: asset('/projects/minecentral.png'),
@@ -79,7 +63,7 @@ export const projects: Project[] = [
 export const experience: TimelineEntry[] = [
 	{
 		date: '2025 — Present',
-		role: 'Full Stack Developer',
+		role: 'Frontend Developer',
 		company: 'Praxis Loop'
 	},
 	{
@@ -96,42 +80,26 @@ export const experience: TimelineEntry[] = [
 
 export const technologies = [
 	{
-		label: 'Systems & Hardware',
+		label: 'Frontend',
 		items: [
-			'Windows installation and configuration',
-			'Arch Linux',
-			'WSL',
-			'PC assembly',
-			'BIOS updates'
-		]
-	},
-	{
-		label: 'Web & Tools',
-		items: [
-			'WordPress',
-			'Prismic',
-			'REST APIs',
-			'Postman',
-			'Insomnia',
-			'Git',
-			'GitHub',
-			'Vercel',
-			'Coolify'
-		]
-	},
-	{
-		label: 'Development',
-		items: [
-			'PostgreSQL',
-			'SQLite',
-			'SQL',
-			'JavaScript',
-			'TypeScript',
 			'HTML',
 			'CSS',
-			'GitHub Actions',
-			'Playwright'
+			'JavaScript',
+			'TypeScript',
+			'React',
+			'Next.js',
+			'SvelteKit',
+			'Tailwind CSS',
+			'shadcn/ui'
 		]
+	},
+	{
+		label: 'Full stack',
+		items: ['Node.js', 'REST APIs', 'PostgreSQL', 'SQLite', 'SQL', 'Prismic', 'WordPress', 'Stripe']
+	},
+	{
+		label: 'Tooling & quality',
+		items: ['Figma', 'Git', 'GitHub', 'Playwright', 'GitHub Actions', 'Vercel', 'Postman']
 	}
 ];
 export const education: TimelineEntry[] = [

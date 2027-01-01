@@ -47,7 +47,7 @@
 				class="mb-8 max-w-2xl font-serif text-4xl leading-[1.1] font-normal md:text-5xl lg:text-6xl"
 			>
 				<Typewriter
-					text="Engineering products from design to database."
+					text="Building interfaces from design to browser."
 					onComplete={() => (typewriterComplete = true)}
 				/>
 			</h1>
@@ -61,8 +61,8 @@
 					duration: 450
 				}}
 			>
-				Full-stack developer with a background in communication design. I work directly with clients
-				to build responsive websites, migrate content systems, and maintain production applications.
+				Frontend developer with a background in communication design. I turn designs into responsive
+				websites and interface systems, with fullstack skills for the work behind the UI.
 			</p>
 			<div class="flex flex-wrap gap-4">
 				<Button

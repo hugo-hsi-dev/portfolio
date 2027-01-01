@@ -16,8 +16,8 @@
 					Let’s work together
 				</h2>
 				<p class="max-w-md text-lg leading-normal text-stone-light">
-					Full-stack development, thoughtful design, and hands-on production experience. Based in
-					Brooklyn, New York.
+					Frontend development, communication design, and fullstack support for production websites.
+					Based in Brooklyn, New York.
 				</p>
 			</div>
 			<div class="lg:flex lg:flex-col lg:items-end lg:justify-end lg:text-right">
