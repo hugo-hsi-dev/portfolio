@@ -81,7 +81,7 @@ export const projects: Project[] = [
 export const experience: TimelineEntry[] = [
 	{
 		date: '2025 — Present',
-		role: '[Confirm role title]',
+		role: 'Full Stack Developer',
 		company: 'Praxis Loop',
 		highlights: [
 			'Build and maintain client-facing Next.js sites, including the National Medal of Honor Museum and 1st Avenue Advisors.',

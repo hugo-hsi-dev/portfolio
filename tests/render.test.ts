@@ -55,7 +55,8 @@ test('page renders complete accessible content without browser APIs or JavaScrip
 	]) {
 		assert.ok(html.includes(`aria-label="Visit site: ${title}"`));
 	}
-	assert.ok(html.includes('[Confirm role title]'));
+	assert.ok(html.includes('Full Stack Developer'));
+	assert.ok(!html.includes('[Confirm role title]'));
 	assert.ok(!html.includes('github.com/PraxisLoop'));
 });
 
