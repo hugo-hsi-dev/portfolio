@@ -18,32 +18,17 @@ export interface TimelineEntry {
 	date: string;
 	role: string;
 	company: string;
+	highlights?: string[];
 }
 
 export const projects: Project[] = [
-	{
-		title: 'Windows & PC Hardware',
-		category: 'Personal desktops and laptops',
-		accent: 'sage',
-		description:
-			'Assembled a gaming desktop and installed Windows on personal desktops and laptops. Configured and updated BIOS, installed applications with winget and Scoop, and customized registry settings using technical guides.',
-		technologies: ['Windows', 'PC assembly', 'BIOS', 'winget', 'Scoop']
-	},
-	{
-		title: 'Arch Linux',
-		category: 'Personal development laptop',
-		accent: 'sage',
-		description:
-			'Explored Ubuntu, Fedora, and Zorin before choosing Arch for an aging laptop with battery and performance issues. Installed Arch using its documentation, managed packages with pacman, tested Hyprland and Niri, and maintained the system through updates and configuration cleanup.',
-		technologies: ['Arch Linux', 'pacman', 'Hyprland', 'Niri']
-	},
 	{
 		title: 'National Medal of Honor Museum',
 		category: 'Client work at Praxis Loop',
 		accent: 'gold',
 		description:
-			'Wrote migration scripts to move 3,500 pages from WordPress to Prismic, and built automated visual checks with Playwright and GitHub Actions to catch unintended layout changes.',
-		technologies: ['WordPress', 'Prismic', 'Playwright', 'GitHub Actions'],
+			'Built and continue to ship the public Next.js and Prismic site: page slices matched to the previous design, search and navigation, forms, and accessibility details such as readable text over photography and complete page titles.',
+		technologies: ['Next.js', 'React', 'Tailwind CSS', 'Prismic', 'Playwright'],
 		url: 'https://mohmuseum.org/',
 		image: { src: asset('/projects/museum.png'), alt: 'National Medal of Honor Museum website' }
 	},
@@ -52,8 +37,8 @@ export const projects: Project[] = [
 		category: 'Client work at Praxis Loop',
 		accent: 'gold',
 		description:
-			'Translated Figma designs into responsive Next.js and Tailwind components, connecting frontend forms with backend mailing services.',
-		technologies: ['Next.js', 'Tailwind CSS', 'shadcn/ui'],
+			'Built the careers experience on the Next.js site: opportunity listing and detail pages, a validated application form with file upload and error states, and later report and print views.',
+		technologies: ['Next.js', 'React', 'Tailwind CSS', 'Prismic'],
 		url: 'https://www.1staveadvisors.com/',
 		image: {
 			src: asset('/projects/advisors.png'),
@@ -62,12 +47,29 @@ export const projects: Project[] = [
 		}
 	},
 	{
+		title: 'Praxis Loop',
+		category: 'Company site at Praxis Loop',
+		accent: 'gold',
+		description:
+			'Refined the company website interface, including identity details and an interactive footer, and fixed production build issues on the Next.js app.',
+		technologies: ['Next.js', 'React', 'Tailwind CSS'],
+		url: 'https://praxisloop.com/'
+	},
+	{
+		title: 'Product dashboard',
+		category: 'Product work at Praxis Loop',
+		accent: 'gold',
+		description:
+			'Work on a React dashboard UI: campaign and prospect views, form and import flows, and frontend structure for a TanStack Start app. No public demo link.',
+		technologies: ['React', 'TanStack Start', 'Tailwind CSS', 'Playwright']
+	},
+	{
 		title: 'MineCentral',
 		category: 'Personal project',
 		accent: 'sage',
 		description:
-			'Built and maintained a Minecraft server hosting platform with Next.js and self-hosted server management tools. Connected Stripe subscriptions to server provisioning and a dashboard for billing and instance monitoring.',
-		technologies: ['Next.js', 'Stripe', 'Coolify'],
+			'Built the MineCentral product interface in Next.js, from choosing a hosting plan through Stripe checkout and a dashboard for billing and instance monitoring.',
+		technologies: ['Next.js', 'Tailwind CSS', 'Stripe', 'Coolify'],
 		url: 'https://www.minecentral.net/',
 		image: {
 			src: asset('/projects/minecentral.png'),
@@ -80,7 +82,12 @@ export const experience: TimelineEntry[] = [
 	{
 		date: '2025 — Present',
 		role: 'Full Stack Developer',
-		company: 'Praxis Loop'
+		company: 'Praxis Loop',
+		highlights: [
+			'Build and maintain client-facing Next.js sites, including the National Medal of Honor Museum and 1st Avenue Advisors.',
+			'Implement responsive UI, forms, search, and content-driven pages, then keep layouts stable with visual and accessibility checks.',
+			'Contribute frontend work on a product dashboard, including campaign views, import flows, and UI structure.'
+		]
 	},
 	{
 		date: '2022 — 2023',
@@ -96,42 +103,27 @@ export const experience: TimelineEntry[] = [
 
 export const technologies = [
 	{
-		label: 'Systems & Hardware',
+		label: 'Frontend',
 		items: [
-			'Windows installation and configuration',
-			'Arch Linux',
-			'WSL',
-			'PC assembly',
-			'BIOS updates'
-		]
-	},
-	{
-		label: 'Web & Tools',
-		items: [
-			'WordPress',
-			'Prismic',
-			'REST APIs',
-			'Postman',
-			'Insomnia',
-			'Git',
-			'GitHub',
-			'Vercel',
-			'Coolify'
-		]
-	},
-	{
-		label: 'Development',
-		items: [
-			'PostgreSQL',
-			'SQLite',
-			'SQL',
-			'JavaScript',
-			'TypeScript',
 			'HTML',
 			'CSS',
-			'GitHub Actions',
-			'Playwright'
+			'JavaScript',
+			'TypeScript',
+			'React',
+			'Next.js',
+			'SvelteKit',
+			'TanStack Start',
+			'Tailwind CSS',
+			'shadcn/ui'
 		]
+	},
+	{
+		label: 'Full stack',
+		items: ['Node.js', 'REST APIs', 'PostgreSQL', 'SQLite', 'SQL', 'Prismic', 'WordPress', 'Stripe']
+	},
+	{
+		label: 'Tooling & quality',
+		items: ['Figma', 'Git', 'GitHub', 'Playwright', 'GitHub Actions', 'Vercel', 'Postman']
 	}
 ];
 export const education: TimelineEntry[] = [

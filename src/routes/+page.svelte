@@ -13,15 +13,15 @@
 </script>
 
 <svelte:head>
-	<title>Hugo Hsi — Full-stack Developer</title>
+	<title>Hugo Hsi — Frontend Developer</title>
 	<meta
 		name="description"
-		content="Hugo Hsi is a Brooklyn-based full-stack developer with a background in communication design, building responsive websites, migrating content systems, and maintaining production applications."
+		content="Hugo Hsi is a Brooklyn-based frontend developer with a background in communication design, building responsive websites and interface systems with fullstack skills when the work needs them."
 	/>
-	<meta property="og:title" content="Hugo Hsi — Full-stack Developer" />
+	<meta property="og:title" content="Hugo Hsi — Frontend Developer" />
 	<meta
 		property="og:description"
-		content="Engineering products from design to database. Selected work, experience, and education."
+		content="Building interfaces from design to browser. Selected work, experience, and education."
 	/>
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://hugohsi.dev/" />

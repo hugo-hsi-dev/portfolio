@@ -34,22 +34,31 @@ test('page renders complete accessible content without browser APIs or JavaScrip
 		assert.ok(html.includes(`aria-labelledby="${id}"`), `${id} labels its section`);
 	}
 	const headline = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
-	assert.equal((headline.match(/Engineering products from design to database\./g) ?? []).length, 2);
+	assert.equal((headline.match(/Building interfaces from design to browser\./g) ?? []).length, 3);
 	assert.ok(headline.includes('aria-hidden="true"'));
 	assert.equal(
 		(headline.match(/<span\b/g) ?? []).length,
-		3,
-		'headline retains text runs rather than character spans'
+		4,
+		'headline retains a reserved full-text sizer rather than character spans'
 	);
+	assert.ok(html.includes('data-reveal'));
 	assert.ok(html.includes('download="Hugo-Hsi-Resume.pdf"'));
 	assert.equal((html.match(/href="mailto:hugohsidev@gmail.com"/g) ?? []).length, 2);
 	assert.equal((html.match(/href="https:\/\/github.com\/hugo-hsi-dev"/g) ?? []).length, 2);
 	assert.equal((html.match(/href="https:\/\/www.linkedin.com\/in\/hugo-hsi"/g) ?? []).length, 2);
 	assert.ok(!html.includes('href=""'));
 	assert.match(html, /<main\b[^>]*id="main"[^>]*tabindex="-1"/);
-	for (const title of ['National Medal of Honor Museum', '1st Avenue Advisors', 'MineCentral']) {
+	for (const title of [
+		'National Medal of Honor Museum',
+		'1st Avenue Advisors',
+		'Praxis Loop',
+		'MineCentral'
+	]) {
 		assert.ok(html.includes(`aria-label="Visit site: ${title}"`));
 	}
+	assert.ok(html.includes('Full Stack Developer'));
+	assert.ok(!html.includes('[Confirm role title]'));
+	assert.ok(!html.includes('github.com/PraxisLoop'));
 });
 
 test('shared links preserve native anchor attributes and isolate underline hover groups', async () => {

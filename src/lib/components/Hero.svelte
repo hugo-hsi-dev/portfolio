@@ -31,6 +31,7 @@
 		<div class="lg:col-span-8">
 			<p
 				class="mb-6 text-sm tracking-[0.2em] text-stone uppercase"
+				data-reveal
 				use:observeName
 				use:reveal={{
 					ready: typewriterComplete,
@@ -47,12 +48,13 @@
 				class="mb-8 max-w-2xl font-serif text-4xl leading-[1.1] font-normal md:text-5xl lg:text-6xl"
 			>
 				<Typewriter
-					text="Engineering products from design to database."
+					text="Building interfaces from design to browser."
 					onComplete={() => (typewriterComplete = true)}
 				/>
 			</h1>
 			<p
 				class="mb-10 max-w-lg text-base leading-[1.625] text-pretty text-slate"
+				data-reveal
 				use:reveal={{
 					ready: typewriterComplete,
 					immediate: true,
@@ -61,8 +63,8 @@
 					duration: 450
 				}}
 			>
-				Full-stack developer with a background in communication design. I work directly with clients
-				to build responsive websites, migrate content systems, and maintain production applications.
+				Frontend developer with a background in communication design. I turn designs into responsive
+				websites and interface systems, with fullstack skills for the work behind the UI.
 			</p>
 			<div class="flex flex-wrap gap-4">
 				<Button
@@ -91,6 +93,7 @@
 		</div>
 		<aside
 			class="max-w-[22rem] font-serif text-sm leading-[1.625] text-pretty text-stone italic lg:col-span-4 lg:ml-auto lg:text-right"
+			data-reveal
 			use:reveal={{
 				ready: typewriterComplete,
 				immediate: true,

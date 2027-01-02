@@ -10,14 +10,14 @@
 	class="flex min-h-[110dvh] flex-col justify-end bg-charcoal py-16 pr-6 pb-12 pl-8 text-cream lg:block lg:min-h-auto lg:px-12 lg:py-24 xl:py-32"
 >
 	<div class="mx-auto w-full max-w-6xl">
-		<div use:reveal class="mb-16 grid grid-cols-1 gap-16 lg:grid-cols-2">
+		<div data-reveal use:reveal class="mb-16 grid grid-cols-1 gap-16 lg:grid-cols-2">
 			<div>
 				<h2 class="mb-6 font-serif text-4xl leading-[1.1] tracking-tight lg:text-6xl">
 					Let’s work together
 				</h2>
 				<p class="max-w-md text-lg leading-normal text-stone-light">
-					Full-stack development, thoughtful design, and hands-on production experience. Based in
-					Brooklyn, New York.
+					Frontend development, communication design, and fullstack support for production websites.
+					Based in Brooklyn, New York.
 				</p>
 			</div>
 			<div class="lg:flex lg:flex-col lg:items-end lg:justify-end lg:text-right">
@@ -48,6 +48,7 @@
 			</div>
 		</div>
 		<div
+			data-reveal
 			use:reveal
 			class="flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-center text-xs leading-normal text-stone md:flex-row md:text-left"
 		>
