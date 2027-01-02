@@ -25,6 +25,7 @@
 >
 	<div class="mx-auto w-full max-w-6xl">
 		<header
+			data-reveal
 			use:reveal
 			class="mb-16 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-4 max-[420px]:gap-3"
 		>

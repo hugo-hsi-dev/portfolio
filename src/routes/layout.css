@@ -69,9 +69,15 @@
 .animate-reveal {
 	animation-delay: var(--reveal-delay, 0ms);
 	animation-duration: var(--reveal-duration, 600ms);
+	transform: translateZ(0);
+	will-change: opacity, transform;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+	html.js [data-reveal]:not(.reveal-complete) {
+		opacity: 0;
+	}
+
 	.reveal-waiting {
 		visibility: hidden;
 	}

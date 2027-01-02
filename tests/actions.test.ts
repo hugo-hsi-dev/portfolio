@@ -59,7 +59,8 @@ function element() {
 		style: {
 			setProperty: (name: string, value: string) => properties.set(name, value),
 			removeProperty: (name: string) => properties.delete(name)
-		}
+		},
+		setAttribute: () => undefined
 	}) as unknown as HTMLElement;
 	const finish = (type = 'animationend', animationName = 'reveal') =>
 		node.dispatchEvent(Object.assign(new Event(type), { animationName }));
@@ -84,7 +85,8 @@ test('viewport entrance runs once and releases its observer and completed animat
 	finish('animationend', 'unrelated');
 	assert.ok(classes.has('animate-reveal'));
 	finish();
-	assert.equal(classes.size, 0);
+	assert.equal(classes.has('animate-reveal'), false);
+	assert.ok(classes.has('reveal-complete'));
 	assert.equal(properties.size, 0);
 	assert.equal(getEventListeners(node, 'animationend').length, 0);
 	assert.equal(getEventListeners(node, 'animationcancel').length, 0);
@@ -99,10 +101,12 @@ test('CSS animation cancellation releases state without replaying the entrance',
 	const action = reveal(node, { immediate: true });
 	assert.ok(classes.has('animate-reveal'));
 	finish('animationcancel');
-	assert.equal(classes.size, 0);
+	assert.equal(classes.has('animate-reveal'), false);
+	assert.ok(classes.has('reveal-complete'));
 	assert.equal(properties.size, 0);
 	action?.update?.({ immediate: true });
-	assert.equal(classes.size, 0);
+	assert.equal(classes.has('animate-reveal'), false);
+	assert.ok(classes.has('reveal-complete'));
 	assert.equal(observers.length, 0);
 	action?.destroy?.();
 });
@@ -112,7 +116,8 @@ test('immediate entrance skips restored scroll and preserves configured motion',
 	const skipped = element();
 	window.scrollY = window.innerHeight;
 	reveal(skipped.node, { immediate: true })?.destroy?.();
-	assert.equal(skipped.classes.size, 0);
+	assert.ok(skipped.classes.has('reveal-complete'));
+	assert.equal(skipped.classes.has('animate-reveal'), false);
 	window.scrollY = 0;
 	const active = element();
 	const action = reveal(active.node, { immediate: true, delay: 100, duration: 400, x: 20, y: 10 });
@@ -123,7 +128,7 @@ test('immediate entrance skips restored scroll and preserves configured motion',
 		'--reveal-y': '10px'
 	});
 	action?.destroy?.();
-	assert.equal(active.classes.size, 0);
+	assert.equal(active.classes.has('animate-reveal'), false);
 	assert.equal(active.properties.size, 0);
 	assert.equal(getEventListeners(active.node, 'animationend').length, 0);
 	assert.equal(observers.length, 0);
@@ -139,13 +144,15 @@ test('disabling or destroying a pending entrance disconnects observation', (t) =
 	action?.update?.(false);
 	assert.equal(observers[0].disconnected, true);
 	observers[0].enter(node);
-	assert.equal(classes.size, 0);
+	assert.equal(classes.has('animate-reveal'), false);
+	assert.ok(classes.has('reveal-complete'));
 	action?.update?.({ delay: 100 });
 	assert.ok(observers[1].nodes.has(node));
 	action?.destroy?.();
 	assert.equal(observers[1].disconnected, true);
 	observers[1].enter(node);
-	assert.equal(classes.size, 0);
+	assert.equal(classes.has('animate-reveal'), false);
+	assert.ok(classes.has('reveal-complete'));
 });
 
 test('reduced motion consumes an entrance instead of replaying it when preferences change', (t) => {
@@ -161,7 +168,8 @@ test('reduced motion consumes an entrance instead of replaying it when preferenc
 	const b = reveal(pending.node);
 	reduceMotion(true);
 	observers[0].enter(pending.node);
-	assert.equal(pending.classes.size, 0);
+	assert.equal(pending.classes.has('animate-reveal'), false);
+	assert.ok(pending.classes.has('reveal-complete'));
 	reduceMotion(false);
 	b?.update?.({});
 	assert.equal(observers.length, 1);
@@ -174,7 +182,8 @@ test('content remains visible without IntersectionObserver', (t) => {
 	Reflect.deleteProperty(globalThis, 'IntersectionObserver');
 	const { node, classes, properties } = element();
 	const action = reveal(node);
-	assert.equal(classes.size, 0);
+	assert.ok(classes.has('reveal-complete'));
+	assert.equal(classes.has('animate-reveal'), false);
 	assert.equal(properties.size, 0);
 	action?.destroy?.();
 });
@@ -201,13 +210,15 @@ test('reduced motion releases waiting content and cleanup removes the gate', (t)
 	assert.ok(classes.has('reveal-waiting'));
 	reduceMotion(true);
 	action?.update?.({ immediate: true, ready: true });
-	assert.equal(classes.size, 0);
+	assert.equal(classes.has('reveal-waiting'), false);
+	assert.ok(classes.has('reveal-complete'));
 	action?.destroy?.();
 	reduceMotion(false);
 	const waiting = reveal(node, { immediate: true, ready: false });
 	assert.ok(classes.has('reveal-waiting'));
 	waiting?.destroy?.();
-	assert.equal(classes.size, 0);
+	assert.equal(classes.has('reveal-waiting'), false);
+	assert.ok(classes.has('reveal-complete'));
 });
 
 test('waiting immediate reveals remain visible for restored scroll', (t) => {
@@ -215,8 +226,10 @@ test('waiting immediate reveals remain visible for restored scroll', (t) => {
 	const { node, classes } = element();
 	window.scrollY = window.innerHeight;
 	const action = reveal(node, { immediate: true, ready: false });
-	assert.equal(classes.size, 0);
+	assert.ok(classes.has('reveal-complete'));
+	assert.equal(classes.has('reveal-waiting'), false);
 	action?.update?.({ immediate: true, ready: true });
-	assert.equal(classes.size, 0);
+	assert.ok(classes.has('reveal-complete'));
+	assert.equal(classes.has('animate-reveal'), false);
 	action?.destroy?.();
 });

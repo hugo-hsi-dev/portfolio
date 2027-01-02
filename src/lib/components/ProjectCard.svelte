@@ -23,6 +23,7 @@
 {/snippet}
 
 <article
+	data-reveal
 	use:reveal
 	class={[
 		'group/project grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8',
@@ -52,6 +53,7 @@
 				width="1440"
 				height="960"
 				loading="lazy"
+				decoding="async"
 			/>
 		</svelte:element>
 	{:else}

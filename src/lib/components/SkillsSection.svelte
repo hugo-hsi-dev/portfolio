@@ -5,7 +5,7 @@
 </script>
 
 <Section id="tech" title="Technical Skills">
-	<div use:reveal class="grid grid-cols-2 gap-8 md:grid-cols-3 lg:gap-12">
+	<div data-reveal use:reveal class="grid grid-cols-2 gap-8 md:grid-cols-3 lg:gap-12">
 		{#each technologies as group (group.label)}
 			<div>
 				<h3 class="mb-4 font-sans text-xs font-normal tracking-[0.2em] text-stone uppercase">

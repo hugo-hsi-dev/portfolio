@@ -34,13 +34,14 @@ test('page renders complete accessible content without browser APIs or JavaScrip
 		assert.ok(html.includes(`aria-labelledby="${id}"`), `${id} labels its section`);
 	}
 	const headline = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
-	assert.equal((headline.match(/Building interfaces from design to browser\./g) ?? []).length, 2);
+	assert.equal((headline.match(/Building interfaces from design to browser\./g) ?? []).length, 3);
 	assert.ok(headline.includes('aria-hidden="true"'));
 	assert.equal(
 		(headline.match(/<span\b/g) ?? []).length,
-		3,
-		'headline retains text runs rather than character spans'
+		4,
+		'headline retains a reserved full-text sizer rather than character spans'
 	);
+	assert.ok(html.includes('data-reveal'));
 	assert.ok(html.includes('download="Hugo-Hsi-Resume.pdf"'));
 	assert.equal((html.match(/href="mailto:hugohsidev@gmail.com"/g) ?? []).length, 2);
 	assert.equal((html.match(/href="https:\/\/github.com\/hugo-hsi-dev"/g) ?? []).length, 2);

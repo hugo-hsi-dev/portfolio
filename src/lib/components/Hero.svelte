@@ -31,6 +31,7 @@
 		<div class="lg:col-span-8">
 			<p
 				class="mb-6 text-sm tracking-[0.2em] text-stone uppercase"
+				data-reveal
 				use:observeName
 				use:reveal={{
 					ready: typewriterComplete,
@@ -53,6 +54,7 @@
 			</h1>
 			<p
 				class="mb-10 max-w-lg text-base leading-[1.625] text-pretty text-slate"
+				data-reveal
 				use:reveal={{
 					ready: typewriterComplete,
 					immediate: true,
@@ -91,6 +93,7 @@
 		</div>
 		<aside
 			class="max-w-[22rem] font-serif text-sm leading-[1.625] text-pretty text-stone italic lg:col-span-4 lg:ml-auto lg:text-right"
+			data-reveal
 			use:reveal={{
 				ready: typewriterComplete,
 				immediate: true,

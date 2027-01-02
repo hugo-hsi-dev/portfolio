@@ -32,8 +32,12 @@
 </script>
 
 <span class="sr-only">{text}</span>
-<span aria-hidden="true"
-	>{text.slice(0, visibleLength)}{#if typing}<span
-			class="relative inline after:absolute after:bottom-[0.08em] after:left-1 after:h-[1cap] after:w-0.5 after:animate-cursor-blink after:bg-current after:content-[''] motion-reduce:hidden"
-		></span>{/if}<span class="invisible">{text.slice(visibleLength)}</span></span
->
+<!-- The invisible full headline holds the final wrap so the caret cannot reflow it. -->
+<span class="relative block" aria-hidden="true">
+	<span class="invisible">{text}</span>
+	<span class="absolute inset-0"
+		>{text.slice(0, visibleLength)}{#if typing}<span
+				class="relative inline after:absolute after:bottom-[0.08em] after:left-1 after:h-[1cap] after:w-0.5 after:animate-cursor-blink after:bg-current after:content-[''] motion-reduce:hidden"
+			></span>{/if}</span
+	>
+</span>

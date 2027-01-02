@@ -16,6 +16,7 @@
 	>
 		{#each items as item (item.company)}
 			<article
+				data-reveal
 				use:reveal
 				class="relative pl-12 before:absolute before:top-[7px] before:left-[18px] before:size-[3px] before:rounded-full before:bg-stone"
 			>

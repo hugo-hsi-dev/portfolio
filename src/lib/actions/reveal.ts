@@ -11,7 +11,7 @@ export type RevealOptions = {
 	ready?: boolean;
 };
 
-/** Enhance visible HTML with a one-time CSS entrance; never hide it before JavaScript runs. */
+/** Enhance HTML with a one-time CSS entrance; no-JS and reduced-motion stay visible. */
 export const reveal: Action<HTMLElement, RevealOptions | false | undefined> = (
 	node,
 	options = {}
@@ -20,6 +20,7 @@ export const reveal: Action<HTMLElement, RevealOptions | false | undefined> = (
 	let revealed = false;
 	let observer: IntersectionObserver | undefined;
 	let removeListeners: (() => void)[] = [];
+	node.setAttribute('data-reveal', '');
 
 	function clearAnimation() {
 		for (const remove of removeListeners) remove();
@@ -37,18 +38,28 @@ export const reveal: Action<HTMLElement, RevealOptions | false | undefined> = (
 		observer = undefined;
 	}
 
+	function complete() {
+		node.classList.add('reveal-complete');
+	}
+
 	/** Consume the entrance even when reduced motion skips or cancels it. */
 	function animate() {
 		cancel();
 		revealed = true;
-		if (options === false || prefersReducedMotion.current) return;
+		if (options === false || prefersReducedMotion.current) {
+			complete();
+			return;
+		}
 		const { delay = 0, x = 0, y = 40, duration = 600 } = options;
 		node.style.setProperty('--reveal-delay', `${delay}ms`);
 		node.style.setProperty('--reveal-x', `${x}px`);
 		node.style.setProperty('--reveal-y', `${y}px`);
 		node.style.setProperty('--reveal-duration', `${duration}ms`);
 		const finished = (event: AnimationEvent) => {
-			if (event.target === node && event.animationName === 'reveal') clearAnimation();
+			if (event.target === node && event.animationName === 'reveal') {
+				complete();
+				clearAnimation();
+			}
 		};
 		removeListeners = [on(node, 'animationend', finished), on(node, 'animationcancel', finished)];
 		node.classList.add('animate-reveal');
@@ -56,23 +67,34 @@ export const reveal: Action<HTMLElement, RevealOptions | false | undefined> = (
 
 	function refresh() {
 		cancel();
-		if (options === false || revealed) return;
+		if (options === false) {
+			complete();
+			return;
+		}
+		if (revealed) return;
 		if (prefersReducedMotion.current) {
 			revealed = true;
+			complete();
 			return;
 		}
 		if (options.ready === false) {
 			if (!options.immediate || window.scrollY < window.innerHeight) {
 				node.classList.add('reveal-waiting');
+			} else {
+				complete();
 			}
 			return;
 		}
 		if (options.immediate) {
 			revealed = true;
 			if (window.scrollY < window.innerHeight) animate();
+			else complete();
 			return;
 		}
-		if (typeof IntersectionObserver === 'undefined') return;
+		if (typeof IntersectionObserver === 'undefined') {
+			complete();
+			return;
+		}
 		observer = new IntersectionObserver(
 			(entries) => {
 				if (entries.some((entry) => entry.isIntersecting)) animate();
@@ -88,6 +110,9 @@ export const reveal: Action<HTMLElement, RevealOptions | false | undefined> = (
 			options = value;
 			refresh();
 		},
-		destroy: cancel
+		destroy() {
+			cancel();
+			complete();
+		}
 	};
 };
