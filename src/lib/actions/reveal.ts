@@ -22,6 +22,13 @@ export const reveal: Action<HTMLElement, RevealOptions | false | undefined> = (
 	let removeListeners: (() => void)[] = [];
 	node.setAttribute('data-reveal', '');
 
+	function fallbackVisible() {
+		return (
+			typeof document !== 'undefined' &&
+			document.documentElement.classList.contains('reveal-fallback')
+		);
+	}
+
 	function clearAnimation() {
 		for (const remove of removeListeners) remove();
 		removeListeners = [];
@@ -46,7 +53,7 @@ export const reveal: Action<HTMLElement, RevealOptions | false | undefined> = (
 	function animate() {
 		cancel();
 		revealed = true;
-		if (options === false || prefersReducedMotion.current) {
+		if (options === false || prefersReducedMotion.current || fallbackVisible()) {
 			complete();
 			return;
 		}
@@ -66,13 +73,19 @@ export const reveal: Action<HTMLElement, RevealOptions | false | undefined> = (
 	}
 
 	function refresh() {
+		if (revealed) {
+			if (options === false || prefersReducedMotion.current || fallbackVisible()) {
+				cancel();
+				complete();
+			}
+			return;
+		}
 		cancel();
 		if (options === false) {
 			complete();
 			return;
 		}
-		if (revealed) return;
-		if (prefersReducedMotion.current) {
+		if (prefersReducedMotion.current || fallbackVisible()) {
 			revealed = true;
 			complete();
 			return;
@@ -104,6 +117,13 @@ export const reveal: Action<HTMLElement, RevealOptions | false | undefined> = (
 		observer.observe(node);
 	}
 
+	const stopFocus = on(node, 'focusin', () => {
+		if (revealed || options === false) return;
+		cancel();
+		revealed = true;
+		complete();
+	});
+
 	refresh();
 	return {
 		update(value = {}) {
@@ -111,6 +131,7 @@ export const reveal: Action<HTMLElement, RevealOptions | false | undefined> = (
 			refresh();
 		},
 		destroy() {
+			stopFocus();
 			cancel();
 			complete();
 		}

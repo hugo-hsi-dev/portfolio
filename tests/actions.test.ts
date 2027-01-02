@@ -32,7 +32,15 @@ function browser(t: TestContext) {
 		}
 	}
 	const window = { scrollY: 0, innerHeight: 800 };
-	for (const [key, value] of Object.entries({ window, IntersectionObserver: Observer })) {
+	const rootClasses = new Set(['js']);
+	const document = {
+		documentElement: {
+			classList: {
+				contains: (value: string) => rootClasses.has(value)
+			}
+		}
+	};
+	for (const [key, value] of Object.entries({ window, document, IntersectionObserver: Observer })) {
 		const previous = Object.getOwnPropertyDescriptor(globalThis, key);
 		Object.defineProperty(globalThis, key, { configurable: true, writable: true, value });
 		t.after(() => {
@@ -45,7 +53,12 @@ function browser(t: TestContext) {
 	const reduceMotion = (value: boolean) => {
 		Object.defineProperty(prefersReducedMotion, 'current', { ...preference, value });
 	};
-	return { window, observers, reduceMotion };
+	return {
+		window,
+		observers,
+		reduceMotion,
+		enableFallback: () => rootClasses.add('reveal-fallback')
+	};
 }
 
 function element() {
@@ -92,6 +105,36 @@ test('viewport entrance runs once and releases its observer and completed animat
 	assert.equal(getEventListeners(node, 'animationcancel').length, 0);
 	action?.update?.({});
 	assert.equal(observers.length, 1, 'completed entrances do not replay');
+	action?.destroy?.();
+});
+
+test('updating options during an entrance keeps the animation running', (t) => {
+	const { observers } = browser(t);
+	const { node, classes, finish } = element();
+	const action = reveal(node);
+	observers[0].enter(node);
+	assert.ok(classes.has('animate-reveal'));
+	action?.update?.({ delay: 40 });
+	assert.ok(classes.has('animate-reveal'), 'in-progress entrances are not cancelled by update');
+	assert.equal(classes.has('reveal-complete'), false);
+	assert.equal(observers[0].disconnected, true);
+	finish();
+	assert.ok(classes.has('reveal-complete'));
+	assert.equal(classes.has('animate-reveal'), false);
+	action?.destroy?.();
+});
+
+test('keyboard focus reveals a pending entrance so hidden controls stay reachable', (t) => {
+	const { observers } = browser(t);
+	const { node, classes } = element();
+	const action = reveal(node);
+	assert.equal(classes.has('reveal-complete'), false);
+	node.dispatchEvent(new Event('focusin'));
+	assert.ok(classes.has('reveal-complete'));
+	assert.equal(classes.has('animate-reveal'), false);
+	assert.equal(observers[0].disconnected, true);
+	action?.update?.({});
+	assert.equal(observers.length, 1, 'focused entrances do not replay');
 	action?.destroy?.();
 });
 
@@ -219,6 +262,17 @@ test('reduced motion releases waiting content and cleanup removes the gate', (t)
 	waiting?.destroy?.();
 	assert.equal(classes.has('reveal-waiting'), false);
 	assert.ok(classes.has('reveal-complete'));
+});
+
+test('hydration fallback keeps pending content visible without replaying entrances', (t) => {
+	const { observers, enableFallback } = browser(t);
+	enableFallback();
+	const { node, classes } = element();
+	const action = reveal(node);
+	assert.ok(classes.has('reveal-complete'));
+	assert.equal(classes.has('animate-reveal'), false);
+	assert.equal(observers.length, 0);
+	action?.destroy?.();
 });
 
 test('waiting immediate reveals remain visible for restored scroll', (t) => {

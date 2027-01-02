@@ -74,8 +74,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	html.js [data-reveal]:not(.reveal-complete) {
+	html.js:not(.reveal-fallback)
+		[data-reveal]:not(.reveal-complete):not(.animate-reveal):not(:focus-within) {
 		opacity: 0;
+		pointer-events: none;
+	}
+
+	html.js:not(.reveal-fallback) [data-reveal]:focus-within:not(.reveal-complete) {
+		opacity: 1;
+		pointer-events: auto;
 	}
 
 	.reveal-waiting {
@@ -83,8 +90,25 @@
 	}
 }
 
+html.reveal-fallback [data-reveal],
+html.reveal-fallback .reveal-waiting {
+	opacity: 1;
+	visibility: visible;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.animate-reveal {
 		animation: none;
+	}
+}
+
+@media print {
+	html.js [data-reveal],
+	.reveal-waiting,
+	.animate-reveal {
+		opacity: 1 !important;
+		visibility: visible !important;
+		transform: none !important;
+		animation: none !important;
 	}
 }

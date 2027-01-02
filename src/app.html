@@ -8,7 +8,15 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
 		<script>
-			document.documentElement.classList.add('js');
+			(function () {
+				var root = document.documentElement;
+				root.classList.add('js');
+				root.dataset.revealFallback = String(
+					window.setTimeout(function () {
+						if (!root.dataset.hydrated) root.classList.add('reveal-fallback');
+					}, 3000)
+				);
+			})();
 		</script>
 		%sveltekit.head%
 	</head>
