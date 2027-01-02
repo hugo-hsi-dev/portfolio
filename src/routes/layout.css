@@ -83,6 +83,7 @@
 	html.js:not(.reveal-fallback) [data-reveal]:focus-within:not(.reveal-complete) {
 		opacity: 1;
 		pointer-events: auto;
+		animation: none;
 	}
 
 	.reveal-waiting {

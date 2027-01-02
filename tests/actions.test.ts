@@ -67,7 +67,8 @@ function element() {
 	const node = Object.assign(new EventTarget(), {
 		classList: {
 			add: (value: string) => classes.add(value),
-			remove: (value: string) => classes.delete(value)
+			remove: (value: string) => classes.delete(value),
+			contains: (value: string) => classes.has(value)
 		},
 		style: {
 			setProperty: (name: string, value: string) => properties.set(name, value),
@@ -135,6 +136,18 @@ test('keyboard focus reveals a pending entrance so hidden controls stay reachabl
 	assert.equal(observers[0].disconnected, true);
 	action?.update?.({});
 	assert.equal(observers.length, 1, 'focused entrances do not replay');
+	action?.destroy?.();
+});
+
+test('keyboard focus finishes a delayed entrance so the focused control is visible', (t) => {
+	browser(t);
+	const { node, classes } = element();
+	const action = reveal(node, { immediate: true, delay: 600 });
+	assert.ok(classes.has('animate-reveal'));
+	assert.equal(classes.has('reveal-complete'), false);
+	node.dispatchEvent(new Event('focusin'));
+	assert.ok(classes.has('reveal-complete'));
+	assert.equal(classes.has('animate-reveal'), false);
 	action?.destroy?.();
 });
 

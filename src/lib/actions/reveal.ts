@@ -118,7 +118,7 @@ export const reveal: Action<HTMLElement, RevealOptions | false | undefined> = (
 	}
 
 	const stopFocus = on(node, 'focusin', () => {
-		if (revealed || options === false) return;
+		if (options === false || node.classList.contains('reveal-complete')) return;
 		cancel();
 		revealed = true;
 		complete();
